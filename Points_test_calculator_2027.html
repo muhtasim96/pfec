@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>New skilled visa points calculator | PFEC Global</title>
+<meta name="description" content="Estimate your points under the new points test for Australian 189, 190 and 491 skilled visas, from 1 July 2027.">
+<script>if(/[?&]embed\b/.test(location.search)){document.documentElement.className+=" embed";document.write('<base target="_top">');}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Yeseva+One&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   THEME  —  PFEC Global brand tokens (same as the visa checker and VPT).
+   ===================================================================== */
+:root{
+  --navy:#1D297C; --navy-deep:#141D5E; --navy-tint:#EEF0FA;
+  --coral:#D63F2B; --coral-hover:#C2361F;
+  --ink:#1E293B; --body:#334155; --mute:#5B6B82;
+  --line:#E2E8F0; --line-strong:#CBD5E1; --bg:#F5F7FB; --surface:#FFFFFF;
+  --amber:#8A5A0B; --amber-bg:#FDF7E4; --amber-line:#EBCF85;
+  --green:#16794C; --green-bg:#E7F5EE;
+  --display:"Yeseva One",Georgia,"Times New Roman",serif;
+  --sans:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+/* ======================= END OF THEME ======================= */
+*,*:before,*:after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--body);font:400 16px/1.6 var(--sans)}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--navy)}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 24px}
+
+.site-head{background:var(--surface);border-bottom:1px solid var(--line)}
+.head-row{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+.logo{display:inline-flex;align-items:center;text-decoration:none;color:var(--navy)}
+.logo img{height:42px;width:auto;display:block}
+.logo-text{font:700 20px/1 var(--sans)}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:11px 22px;font:600 14px/1.2 var(--sans);text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
+.pill.coral{background:var(--coral);color:#fff}
+.pill.coral:hover{background:var(--coral-hover)}
+.pill.outline{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}
+.show-sm{display:none}
+
+.hero{position:relative;overflow:hidden;background:var(--navy-deep);color:#fff;padding:52px 0 112px}
+.hero:before,.hero:after{content:"";position:absolute;top:-10%;bottom:-10%;width:220px;background:rgba(255,255,255,.05);transform:skewX(-18deg)}
+.hero:before{right:14%}
+.hero:after{right:calc(14% + 250px);width:120px;background:rgba(255,255,255,.035)}
+.hero .wrap{position:relative}
+.hero h1{font:400 clamp(30px,5vw,48px)/1.12 var(--display);margin:0 0 14px;max-width:760px}
+.hero .lede{font-size:17px;line-height:1.65;color:#D5DAF2;max-width:640px;margin:0 0 24px}
+.facts{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 26px;font-size:14px;color:#E4E8F8}
+.facts li{display:flex;align-items:center;gap:8px}
+.facts svg{flex:none;width:18px;height:18px;stroke:#fff;opacity:.85}
+
+.shell{position:relative;margin-top:-76px;padding-bottom:40px}
+.calc{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:960px){.calc{grid-template-columns:minmax(0,1fr) 360px;align-items:start}}
+.panel{background:var(--surface);border-radius:16px;box-shadow:0 1px 2px rgba(15,23,42,.06),0 12px 32px rgba(15,23,42,.08)}
+
+/* Factors */
+.factors{overflow:hidden}
+.factor{padding:26px 28px;border-top:1px solid var(--line);border:0;margin:0;min-width:0}
+.factor+.factor{border-top:1px solid var(--line)}
+.f-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:4px}
+.f-head h2{font:600 19px/1.3 var(--sans);color:var(--ink);margin:0;display:flex;align-items:center;gap:10px}
+.f-head h2 i{flex:none;width:12px;height:12px;border-radius:3px}
+.f-pts{white-space:nowrap;font-size:13px;color:var(--mute)}
+.f-pts b{font-size:17px;color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.help{font-size:14px;color:var(--mute);margin:0 0 14px;max-width:640px}
+.help a{font-weight:600}
+.warn{margin:12px 0 0;padding:10px 14px;border-radius:10px;background:var(--amber-bg);border:1px solid var(--amber-line);color:var(--ink);font-size:14px;font-weight:500}
+.okmsg{margin:12px 0 0;padding:10px 14px;border-radius:10px;background:var(--green-bg);color:var(--green);font-size:14px;font-weight:600}
+.infomsg{margin:12px 0 0;padding:10px 14px;border-radius:10px;background:var(--navy-tint);color:var(--ink);font-size:14px}
+
+.chips{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));border:0;padding:0;margin:0}
+.chips.wide{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.chip{position:relative;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;transition:border-color .15s,background-color .15s}
+.chip:hover{border-color:var(--line-strong);background:#FAFBFD}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{font-weight:600;color:var(--ink);line-height:1.35}
+.chip em{font-style:normal;font-size:13px;font-weight:600;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.chip:has(input:checked){border-color:var(--navy);background:var(--navy-tint)}
+.chip:has(input:checked) em{color:var(--navy)}
+.chip:has(input:focus-visible){outline:3px solid var(--coral);outline-offset:2px}
+.chips.stack{grid-template-columns:1fr}
+.chips.stack .chip span{font-weight:500}
+.chips.stack .chip:has(input:checked) span{font-weight:600}
+
+.field{display:grid;gap:6px;max-width:440px;margin-top:14px}
+.field label{font-size:14.5px;font-weight:600;color:var(--ink)}
+.field small{font-size:13px;color:var(--mute)}
+.field input,.field select{width:100%;font:500 16px/1.3 var(--sans);color:var(--ink);background:#fff;border:1.5px solid var(--line-strong);border-radius:10px;padding:11px 12px;min-height:46px}
+.field select{appearance:none;-webkit-appearance:none;padding-right:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231D297C' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:16px}
+.field input:focus,.field select:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px var(--navy-tint)}
+.money{position:relative}
+.money:before{content:"$";position:absolute;left:13px;top:50%;transform:translateY(-50%);font-weight:600;color:var(--mute)}
+.money input{padding-left:26px}
+.sub{margin-top:14px;padding:16px 18px;border-radius:12px;background:#FAFBFD;border:1px solid var(--line)}
+.sub .q{font-size:14.5px;font-weight:600;color:var(--ink);margin:0 0 10px}
+.sub .q+.chips{margin-bottom:6px}
+.sub .field:first-child{margin-top:0}
+
+/* Summary */
+.summary{padding:26px 24px}
+@media (min-width:960px){.summary{position:sticky;top:20px}}
+.summary h2{font:600 15px/1.3 var(--sans);color:var(--mute);margin:0}
+.total{display:flex;align-items:baseline;gap:10px;margin:2px 0 4px}
+.total b{font:400 64px/1 var(--display);color:var(--navy);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.total span{font-size:15px;color:var(--mute);font-weight:500}
+.answered{font-size:13px;color:var(--mute);margin:0 0 16px}
+.meter{display:flex;height:16px;border-radius:999px;background:var(--line);overflow:hidden;margin-bottom:18px}
+.meter i{display:block;height:100%;transition:width .35s ease}
+.meter i+i{box-shadow:inset 1.5px 0 0 #fff}
+.legend{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:14px}
+.legend li{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:10px;align-items:center}
+.legend i{width:12px;height:12px;border-radius:3px}
+.legend span{color:var(--body);line-height:1.35}
+.legend b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.legend b small{color:var(--mute);font-weight:500;font-size:12.5px}
+.tips{margin:20px 0 0;padding:16px 0 0;border-top:1px solid var(--line)}
+.tips h3{font:600 15px/1.3 var(--sans);color:var(--ink);margin:0 0 10px}
+.tips ul{margin:0;padding-left:18px;font-size:14px}
+.tips li{margin:6px 0}
+.tips li b{color:var(--green)}
+.note{margin:16px 0 0;padding:12px 14px;border-radius:10px;background:var(--navy-tint);font-size:13.5px;color:var(--ink);line-height:1.55}
+.cta{margin-top:18px;padding:20px;border-radius:14px;background:var(--navy);color:#fff}
+.cta h3{font:600 16px/1.35 var(--sans);margin:0 0 6px;color:#fff}
+.cta p{margin:0 0 14px;font-size:14px;color:#D5DAF2}
+.cta-btns{display:flex;flex-wrap:wrap;gap:8px}
+.actions{display:flex;gap:8px;margin-top:14px}
+.btn{flex:1;display:inline-flex;justify-content:center;align-items:center;gap:8px;border-radius:10px;padding:11px 14px;font:600 14px/1.2 var(--sans);cursor:pointer;background:#fff;color:var(--ink);border:1.5px solid var(--line-strong)}
+.btn:hover{border-color:var(--navy);color:var(--navy)}
+.btn svg{width:16px;height:16px}
+
+.below{margin-top:34px}
+.below h2{font:400 26px/1.2 var(--display);color:var(--ink);margin:0 0 14px}
+.below details{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+.below summary{cursor:pointer;padding:16px 20px;font-weight:600;color:var(--ink);list-style:none;display:flex;justify-content:space-between;gap:12px}
+.below summary::-webkit-details-marker{display:none}
+.below summary:after{content:"+";font-size:20px;line-height:1;color:var(--navy)}
+.below details[open] summary:after{content:"\2013"}
+.below .body{padding:0 20px 18px;font-size:14.5px}
+.below .body p{margin:0 0 10px;max-width:760px}
+.below table{border-collapse:collapse;width:100%;font-size:14px}
+.below td,.below th{padding:7px 0;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+.below th{font-size:12.5px;color:var(--mute);font-weight:600;border-top:0}
+.below td:first-child{color:var(--mute);width:90px}
+.below h4{font-size:14.5px;color:var(--ink);margin:16px 0 6px}
+.site-foot{margin-top:40px;padding:28px 0 48px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.site-foot p{margin:0 0 8px;max-width:820px}
+
+.mbar{display:none}
+@media (max-width:959px){
+  body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(15,23,42,.08)}
+  .mbar .t{font-size:13px;color:var(--mute);line-height:1.2}
+  .mbar .t b{display:block;font:400 26px/1.1 var(--display);color:var(--navy)}
+  .mbar button{background:var(--navy);color:#fff;border:0;border-radius:999px;padding:11px 18px;font-weight:600;font-size:14px;cursor:pointer}
+}
+@media (max-width:600px){
+  .wrap{padding:0 12px}
+  .site-head .pill{padding:9px 14px;font-size:13px}.logo img{height:34px}
+  .hide-sm{display:none}.show-sm{display:inline}
+  .hero{padding:26px 0 86px}.hero h1{font-size:28px}.hero .lede{font-size:15px;margin-bottom:14px}
+  .facts{font-size:12.5px;gap:6px 16px}.facts li:nth-child(2){display:none}
+  .shell{margin-top:-66px}
+  .factor{padding:20px 16px}
+  .chips{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .chips.wide,.chips.stack{grid-template-columns:1fr}
+  .summary{padding:22px 18px}
+  .total b{font-size:56px}
+}
+html.embed body{background:transparent;padding-bottom:0}
+html.embed .site-head,html.embed .hero,html.embed .site-foot,html.embed .mbar{display:none!important}
+html.embed .shell{margin-top:0;padding:14px 0 16px}
+@media print{
+  @page{margin:14mm}
+  body{background:#fff;padding:0}
+  .site-head,.hero,.mbar,.actions,.cta .cta-btns,.below,.site-foot{display:none!important}
+  .shell{margin:0;padding:0}
+  .calc{display:block}
+  .panel{box-shadow:none;border:1px solid var(--line);margin-bottom:12px;break-inside:avoid}
+  .summary{position:static}
+  .cta{background:#fff;color:var(--ink);border:1px solid var(--line)} .cta h3{color:var(--ink)} .cta p{color:var(--body)}
+  .meter i{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .legend i{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .chip:not(:has(input:checked)){display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.visas{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr));border:0;padding:0;margin:0}
+.visa{position:relative;display:block;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;background:#fff;cursor:pointer}
+.visa:hover{border-color:var(--line-strong)}
+.visa input{position:absolute;opacity:0;pointer-events:none}
+.visa b{display:block;font-size:20px;color:var(--ink);font-weight:700;line-height:1.1}
+.visa span{display:block;font-size:13px;color:var(--mute);margin-top:3px}
+.visa:has(input:checked){border-color:var(--navy);background:var(--navy-tint)}
+.visa:has(input:checked) b{color:var(--navy)}
+.visa:has(input:focus-visible){outline:3px solid var(--coral);outline-offset:2px}
+.na{font-size:14px;color:var(--mute);background:#FAFBFD;border:1px dashed var(--line-strong);border-radius:10px;padding:10px 14px;margin:0}
+.factor.off .f-head h2{color:var(--mute)}
+.pass{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:10px;font-size:14px;margin:0 0 16px;line-height:1.5}
+.pass.ok{background:var(--green-bg);color:var(--green)}
+.pass.low{background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-line)}
+.pass b{font-weight:700}
+.below ul{margin:0 0 10px;padding-left:20px;max-width:760px}
+.below li{margin:4px 0}
+.cmp td:first-child{width:auto!important;color:var(--ink)!important;font-weight:600}
+.cmp td:nth-child(2){color:var(--mute)}
+.cmp td{padding-right:14px!important}
+@media (max-width:600px){.visas{grid-template-columns:1fr}.visa{display:flex;align-items:baseline;gap:10px}.visa span{margin:0}}
+</style>
+</head>
+<body>
+<header class="site-head"><div class="wrap head-row">
+  <a class="logo" id="logo-link" href="https://pfecglobal.com.au/"><img id="logo-img" alt="PFEC Global" width="126" height="42"><span class="logo-text" id="logo-text" hidden>PFEC Global</span></a>
+  <a class="pill coral" id="head-cta" href="https://pfecglobal.com.au/contact-us/">Book a free consultation</a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <h1>New skilled visa points calculator</h1>
+  <p class="lede" id="lede"></p>
+  <ul class="facts">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></svg>Your total updates as you answer</li>
+    <li id="fact-date"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg><span></span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Nothing you enter is saved or sent</li>
+  </ul>
+</div></section>
+
+<main class="wrap shell">
+  <div class="calc">
+    <form class="panel factors" id="form" onsubmit="return false" novalidate></form>
+    <aside class="panel summary" id="summary" aria-labelledby="sum-h" aria-live="polite"></aside>
+  </div>
+
+  <section class="below" aria-labelledby="below-h">
+    <h2 id="below-h">About the new points test</h2>
+    <details><summary>Key dates</summary><div class="body" id="dates"></div></details>
+    <details><summary>What changed from the current test</summary><div class="body" id="changes"></div></details>
+    <details><summary>Still to be announced</summary><div class="body">
+      <p>The regulations leave three things to be set later by the government:</p>
+      <ul>
+        <li>Which occupations and requirements count for the 50 priority skills points.</li>
+        <li>Which states and territories are in each nomination group (5 to 25 points).</li>
+        <li>Occupations with their own skills assessment validity period. Otherwise an assessment is valid for its stated period, up to 3 years.</li>
+      </ul>
+      <p>This calculator will be updated when they are published.</p>
+    </div></details>
+  </section>
+
+  <footer class="site-foot">
+    <p id="foot-source"></p>
+    <p>This calculator gives an estimate for general information only. It is not migration advice, and an invitation or visa is not guaranteed. © PFEC Global. Migration advice is provided by MARA-registered agents.</p>
+  </footer>
+</main>
+
+<div class="mbar" id="mbar"><div class="t">Your points<b id="mbar-total">0</b></div><button type="button" id="mbar-btn">See breakdown</button></div>
+
+<script>
+/* =====================================================================
+   POINTS TEST CONFIG  —  new skilled migration points test for the
+   Skilled Independent (189), Skilled Nominated (190) and Skilled Work
+   Regional (491) visas, from 1 July 2027.
+   Source: Migration Amendment (Points Test Reform) Regulations 2026
+   (F2026L01742), new Schedule 6D. Edit this block if the table changes.
+   ---------------------------------------------------------------------
+   factors : in page order. Each option is [label, points]. Only one
+             option can be chosen per factor, which matches the rule that
+             only the highest item in each Part counts.
+   visas   : `only` on a factor limits it to those visas.
+   pending : messages for parts the Minister has not set yet.
+   ===================================================================== */
+var PT = {
+  program: {
+    regulation: "Migration Amendment (Points Test Reform) Regulations 2026 (F2026L01742)",
+    sourceUrl: "https://www.legislation.gov.au/F2026L01742/latest/text",
+    homeAffairsUrl: "https://www.homeaffairs.gov.au/News-subsite/Pages/2026-Dec/new-skilled-visa-points-test-what-you-need-to-know.aspx",
+    starts: "1 July 2027",
+    eoiFrom: "2 April 2027",
+    oldLodgeBy: "30 June 2027",
+    qualifyingScore: 65,   /* current pass mark; not set by these regulations, so check if it changes */
+    checked: "19 December 2026"
+  },
+
+  site: {
+    name: "PFEC Global",
+    logo: "https://pfecglobal.com.au/wp-content/uploads/2025/04/Asset-1@4x-1-1.png",
+    homeUrl: "https://pfecglobal.com.au/",
+    consultUrl: "https://pfecglobal.com.au/contact-us/",
+    consultLabel: "Book a free consultation",
+    contactUrl: "https://pfecglobal.com.au/contact-us/",
+    contactLabel: "Contact us"
+  },
+
+  visas: [
+    { id: "189", label: "Skilled Independent", sub: "Subclass 189" },
+    { id: "190", label: "Skilled Nominated", sub: "Subclass 190" },
+    { id: "491", label: "Skilled Work Regional", sub: "Subclass 491" }
+  ],
+
+  factors: [
+    {
+      id: "age", title: "Age", control: "select", color: "#1D297C",
+      help: "Your age when you are invited. You must be under 45 when invited.",
+      options: [["Under 18", 0], ["18 to 20", 35], ["21 to 29", 40], ["30 to 33", 32], ["34 to 36", 24], ["37 to 39", 16], ["40 to 41", 8], ["42 to 43", 4], ["44", 0], ["45 or over", 0]],
+      warn: { "Under 18": "You must be at least 18 to be invited.", "45 or over": "You must be under 45 when you are invited, so you cannot be invited for these visas." }
+    },
+    {
+      id: "english", title: "English language", control: "choice", color: "#3D4FB8",
+      help: "Competent English is the minimum. Points start at Proficient.",
+      options: [["Competent", 0], ["Proficient", 20], ["Superior", 40]]
+    },
+    {
+      id: "experience", title: "Skilled employment", control: "choice", color: "#0E7C86", stack: true,
+      help: "At least 24 months in total, in the 10 years before you are invited, in your nominated occupation or a closely related one. Australian and overseas employment now count together, and more than 24 months adds no extra points.",
+      options: [["Less than 24 months, or a Skill Level 3 to 5 occupation", 0], ["24 months or more, Skill Level 2 occupation", 10], ["24 months or more, Skill Level 1 occupation", 20]],
+      linkLabel: "Check your occupation's skill level", linkUrl: "https://immi.homeaffairs.gov.au/visas/working-in-australia/skill-occupation-list"
+    },
+    {
+      id: "education", title: "Education or priority skills", control: "choice", color: "#16794C", stack: true,
+      help: "Choose the one that gives you the most points. Only one counts: they don't add together.",
+      options: [
+        ["None of these", 0],
+        ["Qualification recognised by your skills assessing authority", 10],
+        ["Australian trade qualification", 10],
+        ["Australian diploma", 10],
+        ["Bachelor degree or higher (Australian, or recognised overseas)", 20],
+        ["Doctorate (Australian, or recognised overseas)", 50],
+        ["I meet the priority skills requirement", 50]
+      ],
+      notes: { "I meet the priority skills requirement": "The occupations and requirements for priority skills have not been published yet. The government has said skilled tradespeople in priority housing construction occupations will get the same points as a PhD." }
+    },
+    {
+      id: "study", title: "Australian study", control: "choice", color: "#B7791F",
+      help: "You meet the Australian study requirement: at least 2 academic years of study at an Australian institution.",
+      options: [["No", 0], ["Yes", 5]]
+    },
+    {
+      id: "language", title: "Community language", control: "choice", color: "#7A5AA6",
+      help: "You hold a credentialled community language qualification, such as a NAATI Credentialed Community Language (CCL) test pass.",
+      options: [["No", 0], ["Yes", 5]]
+    },
+    {
+      id: "regional", title: "Study in regional Australia", control: "choice", color: "#0F6E9E", only: ["190", "491"],
+      help: "You studied in a designated regional area of Australia. This now counts for the 190 and 491 visas only.",
+      options: [["No", 0], ["Yes", 5]]
+    },
+    { id: "partner", title: "Partner", control: "partner", color: "#9C3D8C" },
+    {
+      id: "nomination", title: "State or territory nomination", control: "choice", color: "#D63F2B", only: ["190", "491"], stack: true,
+      help: "Points depend on the group your nominating state or territory is placed in, from Group 1 (5 points) to Group 5 (25 points). For the 491, this also covers sponsorship by an eligible family member.",
+      options: [["Not known yet", 0], ["Group 1", 5], ["Group 2", 10], ["Group 3", 15], ["Group 4", 20], ["Group 5", 25]],
+      notes: { "Not known yet": "Which states and territories are in each group has not been published yet. You will get between 5 and 25 points once it is." }
+    }
+  ],
+
+  /* Partner points: single or Australian partner = 20; otherwise partner's
+     qualification and English combine, if the partner applies for the same
+     visa, is not an Australian citizen or PR, and is under 45 at invitation. */
+  partner: {
+    single: 20,
+    table: {
+      doctorate: { superior: 20, proficient: 15, none: 10 },
+      bachelor: { superior: 15, proficient: 10, none: 5 },
+      none: { superior: 10, proficient: 5, none: 0 }
+    }
+  },
+
+  changes: [
+    ["Age", "Up to 30 points", "Up to 40 points (21 to 29)"],
+    ["English", "Proficient 10, Superior 20", "Proficient 20, Superior 40"],
+    ["Skilled employment", "Australian and overseas years counted separately, up to 20", "24 months in the last 10 years: Skill Level 1 gets 20, Skill Level 2 gets 10"],
+    ["Doctorate", "20 points", "50 points"],
+    ["Bachelor degree", "15 points", "20 points"],
+    ["Priority skills", "Not in the test", "50 points (requirements to be published)"],
+    ["Specialist education (STEM)", "10 points", "Removed"],
+    ["Professional Year", "5 points", "Removed"],
+    ["Regional study", "5 points for all three visas", "5 points, 190 and 491 only"],
+    ["Partner", "Up to 10 points, partner skills assessment needed", "Up to 20 points, no partner skills assessment"],
+    ["190 nomination", "5 points", "5 to 25 points by state group"],
+    ["491 nomination or sponsorship", "15 points", "5 to 25 points by state group"]
+  ]
+};
+/* ======================= END OF CONFIG ======================= */
+
+</script>
+<script>
+(function () {
+  var C = PT, $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  var site = C.site || {};
+
+  /* ---------- branding ---------- */
+  if (site.homeUrl) $("logo-link").href = site.homeUrl;
+  var logo = $("logo-img");
+  logo.onerror = function () { logo.hidden = true; $("logo-text").hidden = false; };
+  if (site.logo) logo.src = site.logo; else logo.onerror();
+  if (site.consultUrl) $("head-cta").href = site.consultUrl;
+  if (site.consultLabel) {
+    var short = site.consultLabel.replace(/^Book an? /, ""); short = short.charAt(0).toUpperCase() + short.slice(1);
+    $("head-cta").innerHTML = '<span class="hide-sm">' + esc(site.consultLabel) + '</span><span class="show-sm">' + esc(short) + "</span>";
+  }
+  $("lede").textContent = "Estimate your points under the new points test for the Skilled Independent (189), Skilled Nominated (190) and Skilled Work Regional (491) visas, which applies to applications lodged from " + C.program.starts + ".";
+  $("fact-date").querySelector("span").textContent = "New test applies from " + C.program.starts;
+  $("foot-source").innerHTML = 'Points from the <a href="' + esc(C.program.sourceUrl) + '">' + esc(C.program.regulation) + '</a>, new Schedule 6D, and the <a href="' + esc(C.program.homeAffairsUrl) + '">Home Affairs announcement</a>. Last checked ' + esc(C.program.checked) + ".";
+
+  /* ---------- state ---------- */
+  var S = { visa: "", partnerStatus: "", partnerEdu: "", partnerEng: "" };
+  C.factors.forEach(function (f) { if (f.options) S[f.id] = ""; });
+
+  function applies(f) { return !f.only || !S.visa || f.only.indexOf(S.visa) > -1; }
+  function maxOf(f) {
+    if (f.control === "partner") return C.partner.single;
+    return Math.max.apply(null, f.options.map(function (o) { return o[1]; }));
+  }
+  function maxTotal() { return C.factors.reduce(function (s, f) { return s + (applies(f) ? maxOf(f) : 0); }, 0); }
+
+  function partnerPts() {
+    if (S.partnerStatus === "single") return C.partner.single;
+    if (S.partnerStatus !== "applying") return 0;
+    if (!S.partnerEdu || !S.partnerEng) return 0;
+    return C.partner.table[S.partnerEdu][S.partnerEng];
+  }
+  function score(f) {
+    if (!applies(f)) return { pts: 0, done: true, na: true };
+    if (f.options) return S[f.id] === "" ? { pts: 0, done: false } : { pts: f.options[+S[f.id]][1], done: true };
+    if (f.control === "partner") {
+      if (!S.partnerStatus) return { pts: 0, done: false };
+      if (S.partnerStatus === "applying" && (!S.partnerEdu || !S.partnerEng)) return { pts: 0, done: false };
+      return { pts: partnerPts(), done: true };
+    }
+    return { pts: 0, done: false };
+  }
+
+  /* ---------- form ---------- */
+  function chips(name, opts, cls, cur) {
+    return '<fieldset class="chips ' + (cls || "") + '"><legend class="sr">' + esc(name) + "</legend>" + opts.map(function (o, i) {
+      var v = o.value != null ? o.value : String(i);
+      return '<label class="chip"><input type="radio" name="' + esc(name) + '" value="' + esc(v) + '"' + (cur === v ? " checked" : "") + "><span>" + esc(o.label) + "</span>" + (o.pts != null ? "<em>+" + o.pts + "</em>" : "") + "</label>";
+    }).join("") + "</fieldset>";
+  }
+  function headHtml(f) {
+    return '<div class="f-head"><h2 id="h-' + f.id + '"><i style="background:' + esc(f.color) + '" aria-hidden="true"></i>' + esc(f.title) + '</h2><span class="f-pts"><b id="pts-' + f.id + '">0</b> of ' + maxOf(f) + "</span></div>";
+  }
+
+  var html = '<fieldset class="factor" id="f-visa" aria-labelledby="h-visa"><div class="f-head"><h2 id="h-visa">Which visa are you looking at?</h2></div><p class="help">The 190 and 491 can include points for state nomination and regional study. The 189 cannot.</p><fieldset class="visas"><legend class="sr">Visa</legend>' +
+    C.visas.map(function (v) { return '<label class="visa"><input type="radio" name="visa" value="' + esc(v.id) + '"><b>' + esc(v.id) + "</b><span>" + esc(v.label) + "</span></label>"; }).join("") + "</fieldset></fieldset>";
+
+  C.factors.forEach(function (f) {
+    html += '<fieldset class="factor" id="f-' + f.id + '" aria-labelledby="h-' + f.id + '">' + headHtml(f);
+    if (f.control === "select") {
+      html += '<p class="help">' + esc(f.help) + '</p><div class="field" style="margin-top:0"><label for="in-' + f.id + '">Your age</label><select id="in-' + f.id + '" data-f="' + f.id + '"><option value="">Select your age</option>' +
+        f.options.map(function (o, i) { return '<option value="' + i + '">' + esc(o[0]) + " (" + o[1] + " points)</option>"; }).join("") + "</select></div>";
+    } else if (f.control === "choice") {
+      html += '<div class="body-' + f.id + '"><p class="help">' + esc(f.help) + (f.linkUrl ? ' <a href="' + esc(f.linkUrl) + '">' + esc(f.linkLabel) + "</a>." : "") + "</p>" +
+        chips(f.id, f.options.map(function (o, i) { return { label: o[0], pts: o[1] }; }), f.stack ? "stack" : "", S[f.id]) + "</div>";
+      if (f.only) html += '<p class="na" id="na-' + f.id + '" hidden>Not available for the subclass 189 visa.</p>';
+    } else if (f.control === "partner") {
+      html += '<p class="help">Single applicants, and applicants whose partner is an Australian citizen or permanent resident, get the full 20 points. Otherwise your partner\'s qualification and English decide the points.</p>' +
+        chips("partnerStatus", [
+          { label: "I am single, or my partner is an Australian citizen or permanent resident", value: "single", pts: 20 },
+          { label: "My partner is applying for the same visa with me, is not an Australian citizen or permanent resident, and is under 45", value: "applying" },
+          { label: "My partner is not applying with me, or is 45 or over", value: "other", pts: 0 }
+        ], "stack", S.partnerStatus) +
+        '<div class="sub" id="partner-more" hidden><p class="q">Your partner\'s highest qualification</p>' +
+        chips("partnerEdu", [{ label: "Doctorate", value: "doctorate" }, { label: "Bachelor degree or higher", value: "bachelor" }, { label: "Neither", value: "none" }], "", S.partnerEdu) +
+        '<p class="q" style="margin-top:14px">Your partner\'s English level</p>' +
+        chips("partnerEng", [{ label: "Superior", value: "superior" }, { label: "Proficient", value: "proficient" }, { label: "Below Proficient", value: "none" }], "", S.partnerEng) +
+        '<p class="help" style="margin:10px 0 0">Your partner no longer needs a skills assessment. English points still need an English test result.</p></div>';
+    }
+    html += '<div id="msg-' + f.id + '"></div></fieldset>';
+  });
+  $("form").innerHTML = html;
+
+  /* ---------- summary ---------- */
+  function tips() {
+    var out = [], add = function (gain, text) { if (gain > 0) out.push({ gain: gain, text: text }); };
+    C.factors.forEach(function (f) {
+      if (!f.options || !applies(f) || S[f.id] === "" || f.id === "age" || f.id === "nomination" || f.id === "experience") return;
+      var cur = f.options[+S[f.id]][1];
+      if (f.id === "english" && cur < 40) add(40 - cur, "Superior English would add <b>" + (40 - cur) + " points</b>" + (cur === 0 ? ", or Proficient <b>20</b>" : "") + ".");
+      if ((f.id === "study" || f.id === "language" || f.id === "regional") && cur === 0) add(5, esc(f.title) + " would add <b>5 points</b>.");
+    });
+    if (applies(C.factors[2]) && S.experience !== "" && +S.experience === 0) add(10, "Reaching 24 months of skilled employment would add <b>10 or 20 points</b>, depending on your occupation's skill level.");
+    if (S.partnerStatus === "applying" && S.partnerEdu && S.partnerEng && partnerPts() < 20) {
+      var t = C.partner.table, best = t[S.partnerEdu].superior;
+      if (best > partnerPts()) add(best - partnerPts(), "Your partner reaching Superior English would add <b>" + (best - partnerPts()) + " points</b>.");
+    }
+    return out.sort(function (a, b) { return b.gain - a.gain; }).slice(0, 3);
+  }
+
+  function renderSummary() {
+    var total = 0, done = 0, count = 0, rows = "", seg = "", MAX = maxTotal();
+    C.factors.forEach(function (f) {
+      var s = score(f);
+      $("pts-" + f.id).textContent = s.na ? "–" : s.pts;
+      $("f-" + f.id).classList.toggle("off", !!s.na);
+      if (s.na) return;
+      count++; total += s.pts; if (s.done) done++;
+      rows += '<li><i style="background:' + esc(f.color) + '"></i><span>' + esc(f.title) + "</span><b>" + (s.done ? s.pts : "–") + " <small>/ " + maxOf(f) + "</small></b></li>";
+      if (s.pts > 0) seg += '<i style="width:' + (s.pts / MAX * 100).toFixed(2) + "%;background:" + esc(f.color) + '" title="' + esc(f.title + ": " + s.pts) + '"></i>';
+    });
+    var q = C.program.qualifyingScore, all = done === count;
+    var pass = all ? (total >= q
+      ? '<p class="pass ok"><span>You reach the current pass mark of <b>' + q + " points</b>. The government may set a different pass mark for the new test, and invitations go to the highest scores, so a higher total improves your chances.</span></p>"
+      : '<p class="pass low"><span>You are <b>' + (q - total) + " points</b> below the current pass mark of " + q + ", which may change for the new test. Talk to us about where you could gain points.</span></p>") : "";
+    var t = tips();
+    var cta = '<div class="cta"><h3>Planning around the new test?</h3><p>A PFEC migration agent can compare your points under the current and new tests, and help you decide whether to lodge before ' + esc(C.program.oldLodgeBy) + " or after.</p><div class=\"cta-btns\">" +
+      (site.consultUrl ? '<a class="pill coral" href="' + esc(site.consultUrl) + '">' + esc(site.consultLabel || "Book a consultation") + "</a>" : "") +
+      (site.contactUrl ? '<a class="pill outline" href="' + esc(site.contactUrl) + '">' + esc(site.contactLabel || "Contact us") + "</a>" : "") + "</div></div>";
+    $("summary").innerHTML = '<h2 id="sum-h">Your estimated points' + (S.visa ? " (subclass " + esc(S.visa) + ")" : "") + '</h2><div class="total"><b id="total">' + total + "</b><span>of " + MAX + ' possible</span></div><p class="answered">' +
+      (all ? "All " + count + " factors answered." : done + " of " + count + " factors answered.") + '</p><div class="meter" role="img" aria-label="' + total + " of " + MAX + ' points">' + seg + "</div>" + pass + '<ul class="legend">' + rows + "</ul>" +
+      (t.length ? '<div class="tips"><h3>Where you could gain points</h3><ul>' + t.map(function (x) { return "<li>" + x.text + "</li>"; }).join("") + "</ul></div>" : "") +
+      '<p class="note">This uses the new test for applications lodged from ' + esc(C.program.starts) + ". Applications lodged by " + esc(C.program.oldLodgeBy) + " are assessed under the current test.</p>" + cta +
+      '<div class="actions"><button type="button" class="btn" id="print"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v7H7z"/></svg>Print or save</button><button type="button" class="btn" id="reset">Start again</button></div>';
+    $("mbar-total").textContent = total + " / " + MAX;
+    $("print").onclick = function () { window.print(); };
+    $("reset").onclick = reset;
+  }
+
+  function renderMessages() {
+    C.factors.forEach(function (f) {
+      var m = "";
+      if (f.options && S[f.id] !== "" && applies(f)) {
+        var label = f.options[+S[f.id]][0];
+        if (f.warn && f.warn[label]) m = '<p class="warn">' + esc(f.warn[label]) + "</p>";
+        else if (f.notes && f.notes[label]) m = '<p class="infomsg">' + esc(f.notes[label]) + "</p>";
+      }
+      if (f.id === "partner" && S.partnerStatus === "applying" && S.partnerEdu && S.partnerEng) m = '<p class="okmsg">Partner points: +' + partnerPts() + ".</p>";
+      $("msg-" + f.id).innerHTML = m;
+      if (f.only) {
+        var off = !applies(f);
+        $("f-" + f.id).querySelector(".body-" + f.id).hidden = off;
+        $("na-" + f.id).hidden = !off;
+      }
+    });
+    $("partner-more").hidden = S.partnerStatus !== "applying";
+  }
+
+  function update() { renderMessages(); renderSummary(); }
+  function reset() {
+    Object.keys(S).forEach(function (k) { S[k] = ""; });
+    $("form").querySelectorAll("input[type=radio]").forEach(function (r) { r.checked = false; });
+    $("form").querySelectorAll("select").forEach(function (el) { el.value = ""; });
+    update();
+    $("form").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  $("form").addEventListener("change", function (ev) {
+    var el = ev.target;
+    if (el.type === "radio") S[el.name] = el.value;
+    else if (el.dataset.f) S[el.dataset.f] = el.value;
+    else return;
+    update();
+  });
+  $("mbar-btn").onclick = function () { $("summary").scrollIntoView({ behavior: "smooth", block: "start" }); };
+
+  /* ---------- below the calculator ---------- */
+  $("dates").innerHTML = '<table><tbody>' +
+    "<tr><td>15 Dec 2026</td><td>New points test announced and regulations registered.</td></tr>" +
+    "<tr><td>16 Dec 2026</td><td>First changes start: the time of invitation is now the end of the day the invitation is issued, skills assessments are valid for up to 3 years unless the government sets a period for an occupation, shorter Australian bachelor degrees count, and the 189 New Zealand stream is removed.</td></tr>" +
+    "<tr><td>" + esc(C.program.eoiFrom) + "</td><td>You can lodge or update your SkillSelect EOI for the new test.</td></tr>" +
+    "<tr><td>" + esc(C.program.oldLodgeBy) + "</td><td>Last day to lodge under the current test, if you were invited and lodge within 60 days of your invitation.</td></tr>" +
+    "<tr><td>" + esc(C.program.starts) + "</td><td>The new test applies to every application lodged from this date, even if you were invited under the current test.</td></tr></tbody></table>";
+  $("changes").innerHTML = '<table class="cmp"><thead><tr><th scope="col">Factor</th><th scope="col">Current test</th><th scope="col">New test</th></tr></thead><tbody>' +
+    C.changes.map(function (r) { return "<tr><td>" + esc(r[0]) + "</td><td>" + esc(r[1]) + "</td><td>" + esc(r[2]) + "</td></tr>"; }).join("") + "</tbody></table>";
+
+  if (window.parent !== window && document.documentElement.classList.contains("embed")) {
+    var lastH = 0, post = function () { var h = Math.ceil(document.documentElement.scrollHeight); if (h !== lastH) { lastH = h; window.parent.postMessage({ type: "pfec-checker-height", height: h }, "*"); } };
+    if (window.ResizeObserver) new ResizeObserver(post).observe(document.body); else setInterval(post, 500);
+    window.addEventListener("load", post);
+  }
+  update();
+})();
+
+</script>
+</body>
+</html>
